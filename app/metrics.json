@@ -1,0 +1,130 @@
+{
+  "test_por_ecg": [
+    {
+      "clase": "NORM",
+      "n_pos": 96.0,
+      "AUROC": 0.9466,
+      "F1": 0.8705,
+      "sensibilidad": 0.875,
+      "especificidad": 0.8762,
+      "umbral": 0.43
+    },
+    {
+      "clase": "MI",
+      "n_pos": 44.0,
+      "AUROC": 0.8706,
+      "F1": 0.6471,
+      "sensibilidad": 0.75,
+      "especificidad": 0.8408,
+      "umbral": 0.3
+    },
+    {
+      "clase": "STTC",
+      "n_pos": 39.0,
+      "AUROC": 0.8908,
+      "F1": 0.6458,
+      "sensibilidad": 0.7949,
+      "especificidad": 0.8395,
+      "umbral": 0.58
+    },
+    {
+      "clase": "CD",
+      "n_pos": 52.0,
+      "AUROC": 0.86,
+      "F1": 0.7083,
+      "sensibilidad": 0.6538,
+      "especificidad": 0.9329,
+      "umbral": 0.57
+    },
+    {
+      "clase": "HYP",
+      "n_pos": 23.0,
+      "AUROC": 0.8762,
+      "F1": 0.5075,
+      "sensibilidad": 0.7391,
+      "especificidad": 0.8483,
+      "umbral": 0.32
+    },
+    {
+      "clase": "MACRO",
+      "n_pos": 254.0,
+      "AUROC": 0.8888,
+      "F1": 0.6758,
+      "sensibilidad": 0.7626,
+      "especificidad": 0.8675,
+      "umbral": NaN
+    }
+  ],
+  "test_auroc_macro_por_imagen": 0.8726,
+  "val_auroc_macro": 0.9259,
+  "robustez_por_tipo": [
+    {
+      "tipo": "11",
+      "imagenes": 107,
+      "AUROC_macro": 0.8592
+    },
+    {
+      "tipo": "15",
+      "imagenes": 107,
+      "AUROC_macro": 0.8597
+    },
+    {
+      "tipo": "10",
+      "imagenes": 107,
+      "AUROC_macro": 0.8617
+    },
+    {
+      "tipo": "2",
+      "imagenes": 107,
+      "AUROC_macro": 0.8646
+    },
+    {
+      "tipo": "13",
+      "imagenes": 107,
+      "AUROC_macro": 0.8658
+    },
+    {
+      "tipo": "12",
+      "imagenes": 107,
+      "AUROC_macro": 0.8679
+    },
+    {
+      "tipo": "7",
+      "imagenes": 201,
+      "AUROC_macro": 0.8711
+    },
+    {
+      "tipo": "6",
+      "imagenes": 201,
+      "AUROC_macro": 0.8727
+    },
+    {
+      "tipo": "5",
+      "imagenes": 201,
+      "AUROC_macro": 0.8901
+    },
+    {
+      "tipo": "4",
+      "imagenes": 201,
+      "AUROC_macro": 0.8928
+    }
+  ],
+  "args": {
+    "data": "/content/ecg-classifier/data/processed",
+    "out": "/content/drive/MyDrive/resultados",
+    "model": "convnext_tiny.fb_in22k_ft_in1k",
+    "img_size": 512,
+    "batch_size": 24,
+    "epochs": 12,
+    "per_record": 0,
+    "lr": 0.0002,
+    "weight_decay": 0.05,
+    "patience": 4,
+    "workers": 2,
+    "resume": false,
+    "eval_only": false,
+    "no_pretrained": false,
+    "debug": false
+  },
+  "dispositivo": "cuda"
+}

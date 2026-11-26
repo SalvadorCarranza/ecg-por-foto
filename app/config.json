@@ -1,0 +1,35 @@
+{
+  "model": "convnext_tiny.fb_in22k_ft_in1k",
+  "img_size": 512,
+  "classes": [
+    "NORM",
+    "MI",
+    "STTC",
+    "CD",
+    "HYP"
+  ],
+  "nombres": {
+    "NORM": "Normal",
+    "MI": "Infarto",
+    "STTC": "Cambios ST/T",
+    "CD": "Conducción",
+    "HYP": "Hipertrofia"
+  },
+  "thresholds": {
+    "NORM": 0.42999999999999994,
+    "MI": 0.3,
+    "STTC": 0.58,
+    "CD": 0.57,
+    "HYP": 0.31999999999999995
+  },
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ]
+}

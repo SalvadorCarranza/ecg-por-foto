@@ -1,0 +1,14 @@
+# datos pesados: nunca al repo
+data/
+*.zip
+*.pt
+*.pth
+*.onnx
+
+# entorno
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+runs/
+reports/*.pt
