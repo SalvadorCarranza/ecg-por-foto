@@ -6,29 +6,31 @@ colorTo: blue
 sdk: static
 pinned: false
 license: mit
-short_description: Foto de un ECG → 5 diagnósticos con IA, en tu navegador
+short_description: Clasificación de ECG de 12 derivaciones a partir de fotos
 ---
 
-# 🫀 ECG por foto
+# ECG por foto
 
-Subí la foto de un **electrocardiograma de 12 derivaciones en papel** y una red neuronal estima la probabilidad de las 5 superclases diagnósticas de PTB-XL. Con **Grad-CAM** muestra en qué zonas de la imagen se apoyó.
+Clasificación multi-etiqueta de electrocardiogramas de 12 derivaciones a partir de fotografías de registros en papel. Una red neuronal estima la probabilidad de las cinco superclases diagnósticas de PTB-XL, y Grad-CAM señala las regiones de la imagen que más contribuyeron a cada predicción.
 
-**Todo corre en tu navegador** con ONNX Runtime Web (WebGPU o WebAssembly): la foto no se sube a ningún servidor.
+El análisis se ejecuta íntegramente en el navegador con ONNX Runtime Web (WebGPU o WebAssembly): la imagen no se envía a ningún servidor.
 
-| Clase | Significado | AUROC en test |
+| Clase | Descripción | AUROC en test |
 |---|---|---|
 | NORM | ECG normal | 0,947 |
 | MI | Infarto de miocardio | 0,871 |
-| STTC | Cambios del ST/T | 0,891 |
-| CD | Trastornos de conducción | 0,860 |
+| STTC | Alteraciones del ST/T | 0,891 |
+| CD | Trastornos de la conducción | 0,860 |
 | HYP | Hipertrofia | 0,876 |
-| **Promedio** | | **0,889** |
+| **Promedio macro** | | **0,889** |
 
-- **Modelo:** ConvNeXt-Tiny (ImageNet-22k), con *fine-tuning* multi-etiqueta a 512 px. Se exportó a ONNX con pesos en float16 (56 MB).
-- **Datos:** ECG-Image-Database (PhysioNet). Son ECGs impresos y después fotografiados, escaneados o degradados.
-- **Evaluación:** 201 ECGs de test, con split por paciente y sin fuga de datos. Las métricas son por ECG: se promedian todas sus fotos.
-- **Grad-CAM en el navegador:** la cabeza del modelo (promedio → LayerNorm → lineal) permite calcular el gradiente de forma exacta, sin autograd.
+- **Modelo:** ConvNeXt-Tiny preentrenada en ImageNet-22k, con *fine-tuning* multi-etiqueta a 512 px. Exportada a ONNX con pesos en float16 (56 MB).
+- **Datos:** ECG-Image-Database (PhysioNet): electrocardiogramas impresos y luego fotografiados, escaneados o degradados.
+- **Evaluación:** 201 ECGs de test con partición por paciente, sin fuga de datos. Las métricas se calculan por ECG, promediando todas sus imágenes.
+- **Grad-CAM en el navegador:** la cabeza del modelo (promedio global → LayerNorm → capa lineal) permite calcular el gradiente en forma cerrada, sin diferenciación automática.
 
-⚠️ Proyecto educativo y de portfolio. **No es un dispositivo médico** y no debe usarse para decisiones clínicas.
+**Uso previsto:** proyecto de investigación y portfolio profesional. No es un producto médico y no debe utilizarse para el diagnóstico ni para la toma de decisiones clínicas.
 
-Hecho por Salvador Carranza, ingeniero biomédico.
+Código fuente: [github.com/SalvadorCarranza/ecg-por-foto](https://github.com/SalvadorCarranza/ecg-por-foto)
+
+Desarrollado por Salvador Carranza, Ingeniero Biomédico (Universidad Nacional de Córdoba).
