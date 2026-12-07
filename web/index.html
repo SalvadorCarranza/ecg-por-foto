@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ECG por foto: clasificador de electrocardiogramas con IA</title>
-<meta name="description" content="Subí la foto de un electrocardiograma de 12 derivaciones y una red neuronal estima cinco diagnósticos. Corre en tu navegador: la imagen no sale de tu dispositivo.">
+<title>ECG por foto: clasificación de electrocardiogramas a partir de fotografías</title>
+<meta name="description" content="Clasificación de electrocardiogramas de 12 derivaciones a partir de fotografías de registros en papel. El análisis se ejecuta en el navegador: la imagen no sale del dispositivo.">
 <meta property="og:title" content="ECG por foto">
-<meta property="og:description" content="Una red neuronal lee la foto de un ECG de 12 derivaciones y estima cinco diagnósticos, directo en tu navegador.">
+<meta property="og:description" content="Red neuronal que estima cinco superclases diagnósticas a partir de la fotografía de un ECG de 12 derivaciones, con inferencia en el navegador.">
 <meta name="theme-color" content="#FFFAF9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFFAF9'/%3E%3Cpath d='M2 19h7l2-4 3 12 4-24 3 16h9' fill='none' stroke='%232443B5' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -247,43 +247,43 @@ a { color: var(--birome); text-underline-offset: 2px; }
 <header class="cabecera hoja">
   <div class="envoltura cabecera-texto">
     <h1>ECG por foto</h1>
-    <p class="bajada">Subí la foto de un electrocardiograma de 12 derivaciones y una red neuronal estima cinco diagnósticos. <strong>Corre en tu navegador: la imagen no sale de tu dispositivo.</strong></p>
+    <p class="bajada">Clasificación de electrocardiogramas de 12 derivaciones a partir de fotografías de registros en papel. Una red neuronal estima la probabilidad de cinco superclases diagnósticas. <strong>El análisis se ejecuta en el navegador: la imagen no sale del dispositivo.</strong></p>
   </div>
   <div class="tira" aria-hidden="true">
     <svg width="1300" height="125" viewBox="0 -75 1300 125" focusable="false"><path class="trazo" pathLength="1" d="M0,0 L10,0 L10,-50 L35,-50 L35,0 L55,0 L55.0,-0.0 L57.0,-0.3 L57.5,2.2 L60.5,1.5 L61.0,0.4 L61.5,2.8 L63.5,0.4 L64.0,2.9 L68.0,2.3 L72.5,0.5 L74.0,-0.9 L75.0,-0.5 L76.5,-4.8 L77.0,-1.9 L78.0,-1.9 L78.5,-0.5 L79.0,-1.7 L81.5,3.1 L84.0,0.9 L85.0,3.2 L87.5,2.2 L88.5,2.4 L89.0,4.8 L89.5,5.0 L90.0,6.6 L91.0,-4.8 L93.0,-57.2 L94.5,-40.2 L96.0,-4.6 L96.5,0.7 L98.5,2.7 L106.5,0.6 L107.5,2.7 L110.0,-0.6 L110.5,-0.4 L111.0,1.7 L114.0,1.5 L116.0,-1.7 L118.0,-2.8 L121.5,-11.2 L122.0,-14.1 L122.5,-12.7 L123.0,-16.4 L124.0,-16.6 L124.5,-17.9 L125.0,-17.8 L125.5,-19.8 L127.0,-19.0 L127.5,-20.2 L128.0,-20.2 L128.5,-17.2 L131.5,-10.7 L132.5,-6.5 L133.0,-6.6 L135.0,-1.8 L136.5,-1.9 L137.5,0.8 L139.5,-0.9 L144.5,-1.0 L145.5,0.3 L146.5,0.5 L150.0,-0.2 L155.5,0.6 L156.0,2.1 L161.0,-0.4 L161.5,1.2 L162.5,1.3 L168.0,1.2 L169.0,0.8 L169.5,2.5 L171.5,1.8 L174.5,1.9 L176.0,1.2 L177.5,0.5 L178.5,-1.9 L179.0,-1.5 L179.5,1.9 L183.5,-0.0 L184.0,-0.9 L184.5,1.9 L188.0,-3.0 L190.0,-2.5 L191.5,-2.8 L193.0,1.0 L197.0,-0.2 L197.5,2.4 L200.0,-0.2 L200.5,4.0 L202.0,2.4 L202.5,-1.7 L205.0,-53.8 L206.5,-37.3 L207.5,-10.0 L208.5,-1.2 L210.0,1.8 L217.0,1.6 L217.5,3.5 L222.5,1.8 L224.5,0.3 L227.5,0.3 L228.0,-2.1 L230.0,-4.0 L232.5,-8.2 L234.0,-13.3 L236.0,-16.1 L237.0,-20.6 L240.0,-18.8 L243.5,-9.9 L248.0,-0.9 L250.0,-1.4 L250.5,0.2 L256.0,-0.3 L257.5,-2.0 L258.0,1.4 L260.5,-0.2 L267.5,-0.0 L268.5,-1.1 L269.0,0.9 L275.5,-0.1 L276.0,-1.2 L276.5,1.8 L279.0,2.2 L282.0,2.0 L286.0,0.8 L290.5,1.3 L296.5,1.0 L299.5,-0.8 L302.0,-3.2 L304.5,-3.2 L306.5,-0.2 L307.5,-0.2 L308.0,2.3 L311.5,2.2 L315.0,3.5 L316.0,6.8 L316.5,6.9 L317.5,-2.4 L319.5,-54.7 L321.0,-40.8 L322.0,-10.5 L323.0,-0.4 L329.5,-0.5 L332.5,0.2 L333.5,-2.8 L335.5,-0.6 L336.0,-1.0 L336.5,-0.6 L337.5,-2.2 L341.5,-1.9 L342.0,-3.5 L342.5,-2.8 L343.0,-4.2 L346.0,-6.9 L346.5,-9.1 L348.5,-12.7 L349.5,-16.8 L350.0,-17.8 L351.0,-18.0 L351.5,-21.9 L352.5,-22.0 L354.5,-21.6 L358.0,-9.2 L360.5,-3.6 L364.5,-0.7 L370.0,0.8 L372.5,0.8 L373.0,-0.1 L375.5,-0.3 L380.5,0.5 L388.0,0.1 L388.5,0.5 L389.0,-0.4 L391.0,1.2 L398.0,2.0 L400.5,1.8 L401.5,0.4 L404.0,1.8 L406.0,0.5 L407.5,2.5 L414.5,1.4 L417.5,-2.9 L421.5,-1.5 L423.5,1.9 L430.0,1.1 L432.0,5.2 L433.5,-12.7 L435.0,-54.7 L435.5,-54.2 L436.5,-42.6 L438.5,-1.3 L440.5,2.3 L442.0,2.9 L450.0,2.7 L453.5,0.9 L455.0,-1.1 L457.0,-0.2 L458.5,-4.0 L460.5,-4.1 L462.0,-5.9 L465.0,-13.8 L465.5,-13.7 L466.5,-16.8 L468.5,-19.6 L470.5,-18.6 L473.5,-12.2 L474.5,-6.7 L478.5,-2.2 L483.5,-0.8 L491.5,-0.9 L498.0,1.2 L505.5,1.0 L508.5,2.0 L515.5,-0.2 L517.5,1.8 L519.0,0.2 L522.0,1.0 L527.5,-0.5 L528.5,-2.8 L529.5,-1.8 L530.0,-3.8 L530.5,-3.2 L531.0,-5.0 L535.0,-0.8 L540.5,1.7 L543.5,2.2 L544.5,5.1 L545.5,-3.8 L547.5,-53.9 L548.0,-53.2 L549.0,-42.5 L550.5,-7.6 L551.5,1.4 L552.0,1.7 L554.5,2.3 L555.0,1.9 L555.5,3.5 L562.5,2.8 L570.0,-1.1 L570.5,-1.9 L571.0,-1.6 L572.5,-4.9 L573.5,-5.0 L574.0,-6.8 L575.5,-8.6 L576.0,-11.3 L576.5,-11.3 L579.5,-19.1 L581.5,-20.2 L583.0,-19.0 L584.0,-17.3 L585.5,-12.1 L589.0,-4.4 L591.5,-2.5 L597.0,-1.0 L606.0,-0.8 L613.0,1.6 L614.0,-0.1 L619.5,0.9 L626.0,1.2 L626.5,-0.2 L630.0,-0.3 L633.5,0.1 L639.5,1.8 L642.5,-0.3 L643.0,-0.1 L643.5,-1.9 L644.5,-2.3 L651.0,2.8 L656.5,2.0 L658.0,5.9 L659.0,-1.6 L661.0,-53.6 L661.5,-55.5 L662.5,-45.5 L664.0,-5.0 L664.5,-0.1 L666.5,2.5 L676.0,1.4 L681.0,-1.2 L685.5,-4.9 L686.0,-4.7 L686.5,-6.2 L687.0,-5.2 L692.5,-19.8 L694.0,-21.8 L695.5,-22.0 L696.0,-22.0 L699.5,-10.7 L702.0,-4.5 L704.0,-1.8 L706.0,-0.8 L706.5,0.1 L713.0,-0.3 L715.5,0.5 L720.0,0.5 L721.5,1.4 L727.0,0.8 L728.0,1.3 L734.0,1.0 L736.0,0.3 L748.0,0.8 L754.0,-0.9 L756.0,-3.0 L759.0,-2.3 L761.0,1.0 L763.0,1.8 L769.0,2.5 L769.5,4.2 L770.5,2.9 L771.0,-3.4 L773.0,-55.3 L773.5,-54.5 L774.5,-43.4 L776.5,-0.3 L777.0,1.8 L778.0,2.5 L781.0,2.5 L791.0,1.0 L796.0,-2.7 L796.5,-4.0 L799.0,-4.8 L800.0,-8.8 L801.0,-9.5 L805.5,-21.5 L807.0,-21.6 L809.0,-18.9 L813.5,-5.6 L817.0,-0.1 L830.5,0.3 L837.5,-0.3 L838.5,1.3 L843.5,0.5 L852.0,0.5 L854.0,1.3 L860.5,1.0 L864.0,-0.3 L866.5,-3.6 L868.0,-2.9 L868.5,-4.5 L872.0,1.2 L878.5,2.4 L879.0,5.4 L879.5,4.3 L880.5,-5.8 L882.5,-54.5 L884.0,-39.8 L886.0,-0.9 L889.5,1.4 L890.0,2.6 L892.5,3.0 L900.0,1.2 L900.5,-0.0 L902.5,-0.2 L903.0,-1.5 L905.0,-1.5 L907.0,-4.1 L907.5,-3.0 L908.0,-5.1 L910.0,-7.5 L913.0,-16.6 L914.0,-17.1 L914.5,-19.0 L916.5,-21.0 L918.0,-18.5 L922.5,-6.2 L926.5,-0.8 L931.0,-0.3 L940.0,-0.5 L944.0,0.2 L953.5,0.2 L958.0,1.3 L959.0,0.2 L961.5,2.0 L962.5,0.8 L964.0,0.8 L970.5,2.2 L972.5,1.0 L974.0,-1.2 L975.0,-1.8 L977.0,-1.4 L978.5,0.1 L980.5,3.4 L986.5,2.8 L987.0,3.0 L987.5,5.0 L988.5,2.7 L989.0,-1.3 L991.0,-52.6 L991.5,-55.0 L992.5,-43.8 L994.5,-0.1 L995.0,1.7 L997.0,2.8 L998.5,2.8 L999.0,4.1 L1004.0,1.9 L1009.0,1.0 L1011.0,-1.0 L1011.5,-0.4 L1014.5,-3.4 L1015.0,-3.8 L1015.5,-3.4 L1016.0,-4.8 L1016.5,-4.4 L1022.0,-18.8 L1024.0,-20.6 L1027.0,-18.7 L1030.5,-7.9 L1034.0,-0.9 L1035.0,-0.0 L1037.5,-0.3 L1038.5,1.4 L1045.0,-1.1 L1045.5,0.8 L1047.5,0.1 L1058.0,0.3 L1059.0,-0.2 L1060.5,1.0 L1066.5,-0.3 L1067.5,1.0 L1071.5,1.0 L1073.0,1.6 L1077.0,1.3 L1077.5,2.3 L1080.5,1.1 L1082.5,-1.9 L1084.0,-2.1 L1084.5,-0.2 L1086.5,0.6 L1087.0,2.3 L1088.0,1.9 L1088.5,3.2 L1094.0,3.5 L1095.0,3.1 L1096.0,6.9 L1097.5,-6.8 L1099.5,-54.2 L1100.5,-43.7 L1102.0,-7.1 L1103.5,3.7 L1111.5,1.8 L1112.0,3.4 L1115.0,0.8 L1116.5,0.7 L1117.0,1.5 L1120.0,-0.0 L1123.5,-3.4 L1127.5,-11.1 L1129.0,-16.0 L1130.5,-18.1 L1131.0,-18.1 L1131.5,-19.9 L1134.5,-18.8 L1140.5,-2.7 L1142.0,-2.4 L1142.5,-0.8 L1143.0,-1.3 L1143.5,0.4 L1150.0,0.2 L1152.0,-0.6 L1153.0,0.1 L1153.5,2.1 L1156.0,0.6 L1159.5,-0.1 L1160.5,0.5 L1161.0,1.8 L1167.5,1.0 L1169.5,-0.2 L1170.0,0.3 L1170.5,-1.0 L1171.0,3.0 L1173.0,0.8 L1175.5,0.5 L1176.5,2.2 L1180.5,-0.0 L1181.5,2.2 L1185.0,-3.0 L1187.5,-2.7 L1188.5,0.4 L1189.5,-0.1 L1190.5,2.5 L1192.5,3.0 L1197.0,2.1 L1198.0,5.4 L1198.5,5.5 L1199.5,-2.6 L1201.5,-51.8 L1202.0,-51.3 L1202.5,-46.8 L1204.5,-6.5 L1205.5,1.7 L1206.0,2.0 L1208.5,2.2 L1214.5,1.6 L1215.5,-0.2 L1216.0,2.8 L1218.0,0.7 L1222.0,-0.8 L1224.5,-2.3 L1225.5,-3.0 L1230.0,-10.1 L1231.0,-13.5 L1233.5,-18.0 L1235.0,-19.5 L1236.5,-18.4 L1237.0,-17.2 L1240.5,-7.3 L1241.5,-6.0 L1242.0,-3.1 L1245.0,-0.5 L1246.5,-1.0 L1247.5,0.5 L1249.0,0.5 L1250.0,-0.5 L1250.5,1.8 L1256.5,-0.5 L1257.5,-0.5 L1259.0,0.5 L1269.5,-0.0 L1270.5,1.6 L1272.0,-0.7 L1273.0,0.5 L1276.0,0.8 L1282.5,-0.1 L1284.5,-3.1 L1287.0,-3.2 L1288.0,-3.9 L1289.5,-2.3 L1290.0,0.1 L1304.5,-0.0"/></svg>
-    <p class="tira-nota">Derivación II de un ECG normal de PTB-XL, a 25 mm/s y 10 mm/mV</p>
+    <p class="tira-nota">Derivación II de un ECG normal de PTB-XL (25 mm/s, 10 mm/mV)</p>
   </div>
 </header>
 
 <main>
-  <section class="envoltura herramienta" aria-label="Probar el modelo">
+  <section class="envoltura herramienta" aria-label="Análisis de un electrocardiograma">
     <div>
-      <h2>Tu electrocardiograma</h2>
+      <h2>Imagen del electrocardiograma</h2>
       <button type="button" class="zona hoja" id="zona">
         <span class="zona-texto">
-          <strong id="zona-titulo">Arrastrá una foto acá o tocá para elegirla</strong>
-          <span>También podés pegarla con Ctrl+V. Que entre la hoja entera, de frente y con buena luz.</span>
+          <strong id="zona-titulo">Arrastrar una imagen aquí o hacer clic para seleccionarla</strong>
+          <span>También se puede pegar con Ctrl+V. Para un mejor resultado, la hoja debe verse completa, de frente y con buena iluminación.</span>
         </span>
         <img id="zona-img" alt="">
-        <span class="cambiar">Cambiar foto</span>
+        <span class="cambiar">Cambiar imagen</span>
       </button>
       <input type="file" id="archivo" accept="image/*" class="oculto" tabindex="-1" aria-hidden="true">
       <div class="ejemplos">
-        <p>¿No tenés uno a mano? Probá con estos ECGs del set de test, que el modelo nunca vio:</p>
+        <p>Ejemplos del conjunto de test, no utilizados durante el entrenamiento:</p>
         <ul id="ejemplos"></ul>
       </div>
     </div>
 
     <div aria-live="polite" id="panel-resultado">
-      <h2>Qué ve el modelo</h2>
+      <h2>Resultado del análisis</h2>
       <div id="vacio">
-        <p class="estado" id="estado">Elegí una foto o uno de los ejemplos y el resultado aparece acá. La primera vez se descarga el modelo (56 MB).</p>
+        <p class="estado" id="estado">Seleccionar una imagen o uno de los ejemplos para obtener el resultado. En el primer uso se descarga el modelo (56 MB).</p>
         <div class="progreso" id="progreso" hidden><span></span></div>
       </div>
       <div id="resultado" hidden>
         <p class="resumen" id="resumen"></p>
         <ul class="clases" id="clases"></ul>
-        <p class="ayuda-umbral">La raya negra es el umbral de cada clase: si la barra lo pasa, cuenta como hallazgo. Tocá una clase para ver dónde miró el modelo.</p>
+        <p class="ayuda-umbral">La línea negra indica el umbral de decisión de cada clase: una probabilidad que lo supera se informa como hallazgo. Al seleccionar una clase se muestra su mapa Grad-CAM.</p>
         <figure class="mapa">
           <canvas id="mapa" width="512" height="512" role="img" aria-label="Imagen analizada con el mapa de calor de Grad-CAM"></canvas>
           <label><input type="checkbox" id="mostrar-mapa" checked> Mostrar mapa de calor</label>
@@ -295,42 +295,42 @@ a { color: var(--birome); text-underline-offset: 2px; }
   </section>
 
   <section class="envoltura texto" aria-labelledby="t-como">
-    <h2 id="t-como">Cómo funciona</h2>
+    <h2 id="t-como">Metodología</h2>
     <ol class="pasos">
-      <li>La foto se achica y se centra en un cuadrado de 512 × 512 píxeles, sin deformar el trazado.</li>
-      <li>Una red neuronal ConvNeXt-Tiny, preentrenada en ImageNet y ajustada con <span id="n-train">1507</span> electrocardiogramas impresos y fotografiados, calcula una probabilidad para cada diagnóstico.</li>
-      <li>Si una probabilidad pasa el umbral de su clase, elegido con un set de validación aparte, se marca como hallazgo.</li>
-      <li>Grad-CAM muestra qué zonas de la imagen empujaron cada predicción.</li>
+      <li>La imagen se redimensiona y se centra en un lienzo de 512 × 512 píxeles, sin deformar el trazado.</li>
+      <li>Una red neuronal convolucional ConvNeXt-Tiny, preentrenada en ImageNet y ajustada con <span id="n-train">1507</span> electrocardiogramas impresos y fotografiados, estima la probabilidad de cada superclase diagnóstica.</li>
+      <li>Cada probabilidad se compara con un umbral propio de la clase, definido en un conjunto de validación independiente; si lo supera, se informa como hallazgo.</li>
+      <li>Grad-CAM señala las regiones de la imagen que más contribuyeron a cada predicción.</li>
     </ol>
-    <p class="privacidad">Todo esto pasa en tu navegador, con ONNX Runtime Web. La foto no se sube a ningún servidor.</p>
+    <p class="privacidad">Todo el procesamiento se realiza en el navegador mediante ONNX Runtime Web: la imagen no se envía a ningún servidor.</p>
   </section>
 
   <section class="envoltura texto" aria-labelledby="t-rend">
-    <h2 id="t-rend">Qué tan bien funciona</h2>
-    <p id="rend-intro">Se evaluó con 201 electrocardiogramas de pacientes que el modelo nunca vio. Cada uno tiene varias fotos, y sus probabilidades se promedian.</p>
+    <h2 id="t-rend">Desempeño</h2>
+    <p id="rend-intro">Evaluación sobre 201 electrocardiogramas de pacientes no incluidos en el entrenamiento. Cada ECG cuenta con varias imágenes y su probabilidad final es el promedio de todas ellas.</p>
     <div class="tabla-scroll">
       <table>
-        <thead><tr><th scope="col">Diagnóstico</th><th scope="col">ECGs con el diagnóstico</th><th scope="col">AUROC</th><th scope="col">Sensibilidad</th><th scope="col">Especificidad</th></tr></thead>
+        <thead><tr><th scope="col">Diagnóstico</th><th scope="col">Casos positivos</th><th scope="col">AUROC</th><th scope="col">Sensibilidad</th><th scope="col">Especificidad</th></tr></thead>
         <tbody id="tabla"></tbody>
       </table>
     </div>
-    <p class="glosario">AUROC mide qué tan bien separa los ECGs con y sin el diagnóstico: 1 es perfecto y 0,5 es azar. La sensibilidad es la proporción de ECGs con el diagnóstico que detecta, y la especificidad, la de ECGs sin el diagnóstico que descarta.</p>
+    <p class="glosario">El AUROC cuantifica la capacidad de distinguir entre ECGs con y sin el diagnóstico: 1 indica una discriminación perfecta y 0,5, una equivalente al azar. La sensibilidad es la proporción de casos positivos detectados, y la especificidad, la proporción de casos negativos correctamente descartados.</p>
     <p id="robustez"></p>
     <h3>Limitaciones</h3>
     <ul class="limites">
-      <li>Normal es la clase más confiable. Trastorno de conducción e hipertrofia son las más difíciles.</li>
-      <li>Tiende a sumar infarto cuando hay trastornos de conducción o cambios del ST/T.</li>
-      <li>Se entrenó con electrocardiogramas generados a partir de señales digitales, impresos y fotografiados. Con impresiones de otros electrocardiógrafos puede rendir menos.</li>
+      <li>ECG normal es la clase con mejor desempeño; trastornos de la conducción e hipertrofia son las de menor desempeño.</li>
+      <li>El modelo tiende a señalar infarto de miocardio en presencia de trastornos de la conducción o de alteraciones del ST/T.</li>
+      <li>El entrenamiento se realizó con electrocardiogramas generados a partir de señales digitales y luego impresos y fotografiados. El desempeño con registros de otros electrocardiógrafos o formatos de impresión puede ser inferior.</li>
     </ul>
   </section>
 </main>
 
 <footer class="envoltura">
-  <p><strong>Proyecto educativo y de portfolio. No es un dispositivo médico: no lo uses para tomar decisiones clínicas.</strong></p>
-  <p>Hecho por Salvador Carranza, ingeniero biomédico. Datos: <a href="https://www.kaggle.com/datasets/physionet/ecg-image-database" rel="noopener">ECG-Image-Database</a> y <a href="https://physionet.org/content/ptb-xl/" rel="noopener">PTB-XL</a>, de PhysioNet.</p>
+  <p><strong>Proyecto de investigación y portfolio profesional. No es un producto médico: no cuenta con validación clínica ni autorización regulatoria, y no debe utilizarse para el diagnóstico ni para la toma de decisiones clínicas.</strong></p>
+  <p>Desarrollado por Salvador Carranza, Ingeniero Biomédico (Universidad Nacional de Córdoba). Datos: <a href="https://www.kaggle.com/datasets/physionet/ecg-image-database" rel="noopener">ECG-Image-Database</a> y <a href="https://physionet.org/content/ptb-xl/" rel="noopener">PTB-XL</a> (PhysioNet). Código fuente: <a href="https://github.com/SalvadorCarranza/ecg-por-foto" rel="noopener">GitHub</a>.</p>
 </footer>
 
-<noscript><p class="envoltura">Esta página necesita JavaScript para ejecutar el modelo en tu navegador.</p></noscript>
+<noscript><p class="envoltura">Esta página requiere JavaScript para ejecutar el modelo en el navegador.</p></noscript>
 
 <script>
 (() => {
@@ -341,16 +341,16 @@ a { color: var(--birome); text-underline-offset: 2px; }
                                                   : `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`;
   const CACHE = "ecg-por-foto-v1";
   const INFO = {
-    NORM: { nombre: "Normal", corto: "ECG normal", frase: "ECG normal", desc: "Sin hallazgos patológicos" },
-    MI:   { nombre: "Infarto de miocardio", corto: "infarto de miocardio", frase: "signos de infarto de miocardio", desc: "Agudo o antiguo" },
-    STTC: { nombre: "Cambios del ST/T", corto: "cambios del ST/T", frase: "cambios del ST/T", desc: "Alteraciones del segmento ST o de la onda T" },
-    CD:   { nombre: "Trastorno de conducción", corto: "trastorno de conducción", frase: "un trastorno de conducción", desc: "Bloqueos de rama, bloqueos AV y similares" },
-    HYP:  { nombre: "Hipertrofia", corto: "hipertrofia", frase: "hipertrofia", desc: "Agrandamiento de cavidades del corazón" },
+    NORM: { nombre: "ECG normal", corto: "ECG normal", frase: "ECG normal", desc: "Sin hallazgos patológicos" },
+    MI:   { nombre: "Infarto de miocardio", corto: "infarto de miocardio", frase: "infarto de miocardio", desc: "Agudo o antiguo" },
+    STTC: { nombre: "Alteraciones del ST/T", corto: "alteraciones del ST/T", frase: "alteraciones del ST/T", desc: "Segmento ST u onda T anormales" },
+    CD:   { nombre: "Trastorno de la conducción", corto: "trastorno de la conducción", frase: "trastorno de la conducción", desc: "Bloqueos de rama, bloqueos AV y otros trastornos" },
+    HYP:  { nombre: "Hipertrofia", corto: "hipertrofia", frase: "hipertrofia", desc: "Agrandamiento de cavidades cardíacas" },
   };
   const EJEMPLOS = [
     ["ejemplo_1_normal.jpg", "Normal"],
     ["ejemplo_2_infarto.jpg", "Infarto"],
-    ["ejemplo_3_st_t.jpg", "Cambios ST/T"],
+    ["ejemplo_3_st_t.jpg", "Alteración ST/T"],
     ["ejemplo_4_conduccion.jpg", "Conducción"],
     ["ejemplo_5_hipertrofia.jpg", "Hipertrofia"],
   ];
@@ -364,11 +364,11 @@ a { color: var(--birome); text-underline-offset: 2px; }
 
   // ---------------------------------------------------------------- arranque
   async function iniciar() {
-    if (matchMedia("(pointer: coarse)").matches) $("zona-titulo").textContent = "Tocá para sacar o elegir una foto";
+    if (matchMedia("(pointer: coarse)").matches) $("zona-titulo").textContent = "Tocar para tomar o seleccionar una foto";
     const ul = $("ejemplos");
     for (const [archivo, nombre] of EJEMPLOS) {
       const li = document.createElement("li");
-      li.innerHTML = `<button type="button" class="ejemplo" aria-pressed="false"><img src="${archivo}" alt="Foto de un ECG con diagnóstico: ${nombre}" loading="lazy" width="160" height="120"><span>${nombre}</span></button>`;
+      li.innerHTML = `<button type="button" class="ejemplo" aria-pressed="false"><img src="${archivo}" alt="Ejemplo de ECG con diagnóstico: ${nombre}" loading="lazy" width="160" height="120"><span>${nombre}</span></button>`;
       li.querySelector("button").addEventListener("click", (e) => usarEjemplo(archivo, e.currentTarget));
       ul.appendChild(li);
     }
@@ -376,7 +376,7 @@ a { color: var(--birome); text-underline-offset: 2px; }
       cfg = await (await fetch("modelo.json")).json();
       mostrarMetricas();
     } catch (e) {
-      mostrarError("No se pudo leer modelo.json. Revisá que esté subido junto a index.html.");
+      mostrarError("No se pudo cargar modelo.json. Verificar que el archivo esté publicado junto a index.html.");
     }
   }
 
@@ -389,7 +389,7 @@ a { color: var(--birome); text-underline-offset: 2px; }
   zona.addEventListener("drop", (e) => {
     e.preventDefault(); zona.classList.remove("arrastrando");
     const f = [...e.dataTransfer.files].find((f) => f.type.startsWith("image/"));
-    f ? analizar(f, null) : mostrarError("Eso no es una imagen. Probá con una foto JPG o PNG del electrocardiograma.");
+    f ? analizar(f, null) : mostrarError("El archivo no es una imagen. Seleccionar una fotografía del electrocardiograma en formato JPG o PNG.");
   });
   document.addEventListener("paste", (e) => {
     const item = [...(e.clipboardData?.items || [])].find((i) => i.type.startsWith("image/"));
@@ -430,7 +430,7 @@ a { color: var(--birome); text-underline-offset: 2px; }
       const { done, value } = await lector.read();
       if (done) break;
       partes.push(value); n += value.length;
-      progreso(Math.min(n / total, 0.99), `Descargando el modelo: ${Math.round(n / 1e6)} de ${Math.round(total / 1e6)} MB. Es solo la primera vez.`);
+      progreso(Math.min(n / total, 0.99), `Descargando el modelo: ${Math.round(n / 1e6)} de ${Math.round(total / 1e6)} MB (solo en el primer uso).`);
     }
     const bytes = new Uint8Array(n); let o = 0;
     for (const p of partes) { bytes.set(p, o); o += p.length; }
@@ -506,7 +506,7 @@ a { color: var(--birome); text-underline-offset: 2px; }
   async function analizar(blob, botonEjemplo) {
     if (ocupado || !cfg) return;
     if (blob.type && !blob.type.startsWith("image/")) {
-      mostrarError("Eso no es una imagen. Probá con una foto JPG o PNG del electrocardiograma.");
+      mostrarError("El archivo no es una imagen. Seleccionar una fotografía del electrocardiograma en formato JPG o PNG.");
       return;
     }
     ocupado = true;
@@ -514,7 +514,7 @@ a { color: var(--birome); text-underline-offset: 2px; }
     try {
       const img = await leerImagen(blob);
       $("zona-img").src = img.src;
-      $("zona-img").alt = botonEjemplo ? "Ejemplo elegido" : "Tu foto";
+      $("zona-img").alt = botonEjemplo ? "Ejemplo seleccionado" : "Imagen cargada";
       zona.classList.add("con-imagen");
       const { datos, lienzo } = preprocesar(img);
       $("resultado").hidden = true; $("vacio").hidden = false;
@@ -547,8 +547,8 @@ a { color: var(--birome); text-underline-offset: 2px; }
     } catch (e) {
       console.error(e);
       mostrarError(e.message === "imagen"
-        ? "No se pudo abrir esa imagen. Probá con otra foto en JPG o PNG."
-        : "No se pudo ejecutar el modelo. Revisá la conexión y volvé a intentar.", !session);
+        ? "No se pudo abrir la imagen. Intentar con otra fotografía en formato JPG o PNG."
+        : "No se pudo ejecutar el modelo. Verificar la conexión e intentar nuevamente.", !session);
     } finally {
       ocupado = false;
     }
@@ -598,9 +598,9 @@ a { color: var(--birome); text-underline-offset: 2px; }
       ctx.globalCompositeOperation = "multiply";
       ctx.drawImage(chico, 0, 0, S, S);
       ctx.globalCompositeOperation = "source-over";
-      $("mapa-texto").textContent = `Grad-CAM para ${INFO[c].corto}: en azul, las zonas que más pesaron en esa predicción.`;
+      $("mapa-texto").textContent = `Grad-CAM para ${INFO[c].corto}: en azul, las regiones que más contribuyeron a la predicción.`;
     } else {
-      $("mapa-texto").textContent = "Imagen tal como la recibe el modelo: achicada y centrada en un cuadrado.";
+      $("mapa-texto").textContent = "Imagen tal como la recibe el modelo: redimensionada y centrada en un lienzo cuadrado.";
     }
     document.querySelectorAll(".clase").forEach((b, k) => b.setAttribute("aria-pressed", String(k === claseMapa)));
   }
@@ -623,23 +623,29 @@ a { color: var(--birome); text-underline-offset: 2px; }
     if (reintentar) {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = "Reintentar";
-      b.onclick = () => { session = null; e.className = "estado"; e.textContent = "Elegí una foto o uno de los ejemplos."; };
+      b.onclick = () => { session = null; e.className = "estado"; e.textContent = "Seleccionar una imagen o uno de los ejemplos."; };
       e.appendChild(b);
     }
   }
 
   function unir(lista) {
-    return lista.length < 2 ? lista.join("") : lista.slice(0, -1).join(", ") + " y " + lista[lista.length - 1];
+    if (lista.length < 2) return lista.join("");
+    const fin = lista[lista.length - 1];
+    const nexo = /^h?i[^aeiouáéíóú]/i.test(fin) ? " e " : " y ";
+    return lista.slice(0, -1).join(", ") + nexo + fin;
   }
 
   function mostrarResultado(dt) {
     const { probs } = ultimo;
     const pos = cfg.classes.filter((c, k) => probs[k] >= cfg.thresholds[c]);
     let resumen;
-    if (!pos.length) resumen = "Ninguna clase pasa su umbral, así que el modelo no está seguro. Probá con una foto más nítida y de frente.";
-    else if (pos.length === 1 && pos[0] === "NORM") resumen = "El modelo lo ve como un ECG normal.";
-    else if (pos.includes("NORM")) resumen = `El modelo duda: lo ve normal, pero también marca ${unir(pos.filter((c) => c !== "NORM").map((c) => INFO[c].frase))}.`;
-    else resumen = `El modelo marca ${unir(pos.map((c) => INFO[c].frase))}.`;
+    if (!pos.length) resumen = "Ninguna clase supera su umbral de decisión, por lo que el resultado no es concluyente. Se recomienda repetir el análisis con una fotografía más nítida y tomada de frente.";
+    else if (pos.length === 1 && pos[0] === "NORM") resumen = "Resultado compatible con un ECG normal.";
+    else if (pos.includes("NORM")) {
+      const otras = pos.filter((c) => c !== "NORM");
+      resumen = `Resultado no concluyente: además de ECG normal, ${otras.length > 1 ? "se superan los umbrales de" : "se supera el umbral de"} ${unir(otras.map((c) => INFO[c].frase))}.`;
+    }
+    else resumen = `Hallazgos compatibles con ${unir(pos.map((c) => INFO[c].frase))}.`;
     $("resumen").textContent = resumen;
 
     const ul = $("clases"); ul.innerHTML = "";
@@ -647,7 +653,7 @@ a { color: var(--birome); text-underline-offset: 2px; }
       const p = probs[k], u = cfg.thresholds[c], esPos = p >= u;
       const li = document.createElement("li");
       li.innerHTML = `<button type="button" class="clase${esPos ? " positiva" : ""}" aria-pressed="false"
-          aria-label="${INFO[c].nombre}: ${Math.round(p * 100)} por ciento${esPos ? ", pasa el umbral" : ""}. Ver dónde miró el modelo.">
+          aria-label="${INFO[c].nombre}: ${Math.round(p * 100)} por ciento${esPos ? ", supera el umbral" : ""}. Mostrar el mapa Grad-CAM de esta clase.">
         <span><span class="clase-nombre">${INFO[c].nombre}</span><span class="clase-desc">${INFO[c].desc}</span>
           ${esPos ? `<span class="hallazgo">${CHECK}Hallazgo</span>` : ""}</span>
         <span class="barra"><span class="relleno" style="width:${(p * 100).toFixed(1)}%"></span><span class="umbral" style="left:${(u * 100).toFixed(1)}%" title="Umbral: ${pct(u)}"></span></span>
@@ -656,8 +662,8 @@ a { color: var(--birome); text-underline-offset: 2px; }
       li.firstElementChild.addEventListener("click", () => { claseMapa = k; dibujarMapa(); });
       ul.appendChild(li);
     });
-    const motor = backend === "webgpu" ? "la placa de video (WebGPU)" : "el procesador (WebAssembly)";
-    $("calculo").textContent = `Analizado en tu dispositivo en ${num(dt, 1)} s, con ${motor}.`;
+    const motor = backend === "webgpu" ? "la GPU (WebGPU)" : "la CPU (WebAssembly)";
+    $("calculo").textContent = `Análisis realizado en el dispositivo en ${num(dt, 1)} s, mediante ${motor}.`;
     $("vacio").hidden = true; $("resultado").hidden = false;
     document.body.dataset.analisis = String(Number(document.body.dataset.analisis || 0) + 1);
     dibujarMapa();
@@ -666,14 +672,14 @@ a { color: var(--birome); text-underline-offset: 2px; }
   function mostrarMetricas() {
     const m = cfg.metricas;
     $("n-train").textContent = m.n_ecg_train.toLocaleString("es-AR");
-    $("rend-intro").textContent = `Se evaluó con ${m.n_ecg_test} electrocardiogramas de pacientes que el modelo nunca vio. Cada uno tiene varias fotos, y sus probabilidades se promedian.`;
+    $("rend-intro").textContent = `Evaluación sobre ${m.n_ecg_test} electrocardiogramas de pacientes no incluidos en el entrenamiento. Cada ECG cuenta con varias imágenes y su probabilidad final es el promedio de todas ellas.`;
     const filas = m.test_por_ecg.map((r) => {
-      const nombre = r.clase === "MACRO" ? "Promedio" : INFO[r.clase].nombre;
+      const nombre = r.clase === "MACRO" ? "Promedio macro" : INFO[r.clase].nombre;
       const n = r.clase === "MACRO" ? "" : Math.round(r.n_pos);
       return `<tr><td>${nombre}</td><td>${n}</td><td>${num(r.AUROC, 3)}</td><td>${pct(r.sensibilidad)}</td><td>${pct(r.especificidad)}</td></tr>`;
     });
     $("tabla").innerHTML = filas.join("");
-    $("robustez").textContent = `Rinde parecido en los ${m.n_tipos_captura} tipos de captura del dataset (fotos de celular, escaneos, papel arrugado o manchado): AUROC entre ${num(m.robustez_min)} y ${num(m.robustez_max)} por imagen.`;
+    $("robustez").textContent = `El desempeño es consistente en los ${m.n_tipos_captura} tipos de imagen del dataset (fotografías con teléfono, escaneos, papel arrugado o manchado): AUROC macro por imagen entre ${num(m.robustez_min)} y ${num(m.robustez_max)}.`;
   }
 
   iniciar();
